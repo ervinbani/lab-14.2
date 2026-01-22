@@ -1,4 +1,4 @@
-const { Schema, model } = require('mongoose');
+const { Schema, model } = require("mongoose");
 
 // This is the model you will be modifying
 const noteSchema = new Schema({
@@ -11,12 +11,17 @@ const noteSchema = new Schema({
     type: String,
     required: true,
   },
+  user: {
+    type: Schema.Types.ObjectId,
+    ref: "User",
+    required: true,
+  },
   createdAt: {
     type: Date,
     default: Date.now,
   },
 });
 
-const Note = model('Note', noteSchema);
+const Note = model("Note", noteSchema);
 
 module.exports = Note;
