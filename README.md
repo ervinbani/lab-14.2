@@ -24,19 +24,22 @@ A RESTful API for managing notes with user authentication and ownership-based au
 ## Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone <your-repo-url>
    cd lab_14.2
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Configure environment variables**
-   
+
    Create a `.env` file in the root directory:
+
    ```env
    MONGO_URI=mongodb://127.0.0.1:27017/notesdb
    JWT_SECRET=yoursupersecretjwttoken
@@ -44,10 +47,11 @@ A RESTful API for managing notes with user authentication and ownership-based au
    ```
 
 4. **Start MongoDB**
-   
+
    Make sure MongoDB is running on your local machine or provide a MongoDB Atlas connection string.
 
 5. **Run the application**
+
    ```bash
    node server.js
    ```
@@ -57,12 +61,15 @@ A RESTful API for managing notes with user authentication and ownership-based au
 ## API Documentation
 
 ### Base URL
+
 ```
 http://localhost:3001
 ```
 
 ### Authentication
+
 Most endpoints require authentication. Include the JWT token in the Authorization header:
+
 ```
 Authorization: Bearer <your-jwt-token>
 ```
@@ -78,6 +85,7 @@ Authorization: Bearer <your-jwt-token>
 **Description:** Create a new user account
 
 **Request Body:**
+
 ```json
 {
   "username": "johndoe",
@@ -87,6 +95,7 @@ Authorization: Bearer <your-jwt-token>
 ```
 
 **Success Response (201):**
+
 ```json
 {
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
@@ -99,6 +108,7 @@ Authorization: Bearer <your-jwt-token>
 ```
 
 **Error Response (400):**
+
 ```json
 {
   "message": "User validation failed"
@@ -114,6 +124,7 @@ Authorization: Bearer <your-jwt-token>
 **Description:** Authenticate user and receive JWT token
 
 **Request Body:**
+
 ```json
 {
   "email": "john@example.com",
@@ -122,6 +133,7 @@ Authorization: Bearer <your-jwt-token>
 ```
 
 **Success Response (200):**
+
 ```json
 {
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
@@ -134,6 +146,7 @@ Authorization: Bearer <your-jwt-token>
 ```
 
 **Error Responses:**
+
 - **400 - User not found:**
   ```json
   {
@@ -156,11 +169,13 @@ Authorization: Bearer <your-jwt-token>
 **Description:** Retrieve all notes owned by the authenticated user
 
 **Headers:**
+
 ```
 Authorization: Bearer <your-jwt-token>
 ```
 
 **Success Response (200):**
+
 ```json
 [
   {
@@ -181,6 +196,7 @@ Authorization: Bearer <your-jwt-token>
 ```
 
 **Error Response (401):**
+
 ```json
 {
   "message": "You must be logged in to do that."
@@ -196,11 +212,13 @@ Authorization: Bearer <your-jwt-token>
 **Description:** Create a new note for the authenticated user
 
 **Headers:**
+
 ```
 Authorization: Bearer <your-jwt-token>
 ```
 
 **Request Body:**
+
 ```json
 {
   "title": "My New Note",
@@ -209,6 +227,7 @@ Authorization: Bearer <your-jwt-token>
 ```
 
 **Success Response (201):**
+
 ```json
 {
   "_id": "507f1f77bcf86cd799439013",
@@ -220,6 +239,7 @@ Authorization: Bearer <your-jwt-token>
 ```
 
 **Error Responses:**
+
 - **400 - Validation error:**
   ```json
   {
@@ -242,14 +262,17 @@ Authorization: Bearer <your-jwt-token>
 **Description:** Update a note (only if you own it)
 
 **Headers:**
+
 ```
 Authorization: Bearer <your-jwt-token>
 ```
 
 **URL Parameters:**
+
 - `id` - The ID of the note to update
 
 **Request Body:**
+
 ```json
 {
   "title": "Updated Note Title",
@@ -258,6 +281,7 @@ Authorization: Bearer <your-jwt-token>
 ```
 
 **Success Response (200):**
+
 ```json
 {
   "_id": "507f1f77bcf86cd799439013",
@@ -269,6 +293,7 @@ Authorization: Bearer <your-jwt-token>
 ```
 
 **Error Responses:**
+
 - **403 - Not authorized:**
   ```json
   {
@@ -291,14 +316,17 @@ Authorization: Bearer <your-jwt-token>
 **Description:** Delete a note (only if you own it)
 
 **Headers:**
+
 ```
 Authorization: Bearer <your-jwt-token>
 ```
 
 **URL Parameters:**
+
 - `id` - The ID of the note to delete
 
 **Success Response (200):**
+
 ```json
 {
   "message": "Note deleted!"
@@ -306,6 +334,7 @@ Authorization: Bearer <your-jwt-token>
 ```
 
 **Error Responses:**
+
 - **403 - Not authorized:**
   ```json
   {
@@ -326,6 +355,7 @@ Authorization: Bearer <your-jwt-token>
 ### Using cURL
 
 #### 1. Register a New User
+
 ```bash
 curl -X POST http://localhost:3001/api/users/register \
   -H "Content-Type: application/json" \
@@ -337,6 +367,7 @@ curl -X POST http://localhost:3001/api/users/register \
 ```
 
 #### 2. Login
+
 ```bash
 curl -X POST http://localhost:3001/api/users/login \
   -H "Content-Type: application/json" \
@@ -345,9 +376,11 @@ curl -X POST http://localhost:3001/api/users/login \
     "password": "password123"
   }'
 ```
+
 Save the token from the response for subsequent requests.
 
 #### 3. Create a Note
+
 ```bash
 curl -X POST http://localhost:3001/api/notes \
   -H "Content-Type: application/json" \
@@ -359,12 +392,14 @@ curl -X POST http://localhost:3001/api/notes \
 ```
 
 #### 4. Get All Notes
+
 ```bash
 curl -X GET http://localhost:3001/api/notes \
   -H "Authorization: Bearer YOUR_TOKEN_HERE"
 ```
 
 #### 5. Update a Note
+
 ```bash
 curl -X PUT http://localhost:3001/api/notes/NOTE_ID_HERE \
   -H "Content-Type: application/json" \
@@ -376,6 +411,7 @@ curl -X PUT http://localhost:3001/api/notes/NOTE_ID_HERE \
 ```
 
 #### 6. Delete a Note
+
 ```bash
 curl -X DELETE http://localhost:3001/api/notes/NOTE_ID_HERE \
   -H "Authorization: Bearer YOUR_TOKEN_HERE"
@@ -472,6 +508,7 @@ curl -X DELETE http://localhost:3001/api/notes/NOTE_ID_HERE \
 3. Should receive 403 Forbidden error
 
 **Expected Result:**
+
 ```json
 {
   "message": "User is not authorized to update this note."
@@ -487,6 +524,7 @@ curl -X DELETE http://localhost:3001/api/notes/NOTE_ID_HERE \
 3. Should receive 403 Forbidden error
 
 **Expected Result:**
+
 ```json
 {
   "message": "User is not authorized to delete this note."
@@ -501,6 +539,7 @@ curl -X DELETE http://localhost:3001/api/notes/NOTE_ID_HERE \
 2. Should receive 401 Unauthorized error
 
 **Expected Result:**
+
 ```json
 {
   "message": "You must be logged in to do that."

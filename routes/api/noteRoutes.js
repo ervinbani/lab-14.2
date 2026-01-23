@@ -33,16 +33,18 @@ router.put("/:id", async (req, res) => {
   try {
     // First, find the note to check ownership
     const note = await Note.findById(req.params.id);
-    
+
     if (!note) {
       return res.status(404).json({ message: "No note found with this id!" });
     }
-    
+
     // Check if the logged-in user owns this note
     if (note.user.toString() !== req.user._id) {
-      return res.status(403).json({ message: "User is not authorized to update this note." });
+      return res
+        .status(403)
+        .json({ message: "User is not authorized to update this note." });
     }
-    
+
     // If authorized, update the note
     const updatedNote = await Note.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
@@ -58,16 +60,18 @@ router.delete("/:id", async (req, res) => {
   try {
     // First, find the note to check ownership
     const note = await Note.findById(req.params.id);
-    
+
     if (!note) {
       return res.status(404).json({ message: "No note found with this id!" });
     }
-    
+
     // Check if the logged-in user owns this note
     if (note.user.toString() !== req.user._id) {
-      return res.status(403).json({ message: "User is not authorized to delete this note." });
+      return res
+        .status(403)
+        .json({ message: "User is not authorized to delete this note." });
     }
-    
+
     // If authorized, delete the note
     await Note.findByIdAndDelete(req.params.id);
     res.json({ message: "Note deleted!" });
