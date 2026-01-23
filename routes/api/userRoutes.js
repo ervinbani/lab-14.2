@@ -9,7 +9,8 @@ router.post("/register", async (req, res) => {
     const token = signToken(user);
     res.status(201).json({ token, user });
   } catch (err) {
-    res.status(400).json(err);
+    console.error("Registration error:", err);
+    res.status(400).json({ message: err.message, details: err });
   }
 });
 
